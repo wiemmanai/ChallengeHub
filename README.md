@@ -8,7 +8,7 @@
 - **Espace Administrateur** : Modération et gestion du contenu (défis, commentaires, participations).
 ## Technologies Utilisées
 Ce projet est développé en respectant l'architecture **MVC** (Modèle-Vue-Contrôleur) sans l'utilisation de frameworks externes :
-- **Back-end** : PHP (Programmation Orientée Objet)
+- **Back-end** : PHP (POO)
 - **Base de données** : MySQL, avec PDO pour des requêtes sécurisées
 - **Front-end** : HTML5, CSS3, Bootstrap (Design responsive)
 - **Interactions dynamiques** : JavaScript, AJAX dynamique
