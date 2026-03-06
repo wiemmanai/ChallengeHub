@@ -1,8 +1,8 @@
-// ChallengeHub - JavaScript (AJAX Voting + Interactivity)
+
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Helper: Show toast notification
+    
     function showToast(message, type = 'success') {
         const toastEl = document.getElementById('ajaxToast');
         const toastBody = document.getElementById('ajaxToastBody');
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         return;
                     }
 
-                    // Mettre à jour le compteur
+                    // MISE A JOUR COMPT
                     countSpan.textContent = data.count;
 
                     // Changer l'apparence du bouton

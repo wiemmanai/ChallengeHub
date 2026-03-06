@@ -29,7 +29,7 @@ class ChallengeController
         require __DIR__ . '/../views/challenges/index.php';
     }
 
-    // Afficher un challenge
+    // Afficher un challenge 
     public function show()
     {
         $id = intval($_GET['id'] ?? 0);
@@ -155,7 +155,7 @@ class ChallengeController
         require __DIR__ . '/../views/challenges/edit.php';
     }
 
-    // Traiter la modification
+    // modf
     public function update()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -197,7 +197,7 @@ class ChallengeController
         if (empty($deadline))
             $errors[] = "La date limite est obligatoire.";
 
-        // Upload nouvelle image
+        // Upload nv image
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
             $allowed = ['image/jpeg', 'image/png', 'image/gif'];
             if (in_array($_FILES['image']['type'], $allowed)) {
@@ -221,7 +221,7 @@ class ChallengeController
         exit;
     }
 
-    // Supprimer un challenge
+    // Suppchallenge
     public function delete()
     {
         if (!isset($_SESSION['user_id'])) {

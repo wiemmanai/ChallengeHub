@@ -11,7 +11,8 @@ class VoteController
         $this->voteModel = new Vote();
     }
 
-    // Voter / Enlever le vote (AJAX compatible)
+    // Voter 
+    //  Enlevvote AJAX 
     public function toggle()
     {
         if (!isset($_SESSION['user_id'])) {

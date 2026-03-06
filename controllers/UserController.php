@@ -26,7 +26,7 @@ class UserController
             exit;
         }
 
-        // Vérification CSRF
+        // Vérif Cross site request
         if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
             die('Erreur CSRF détectée.');
         }
@@ -69,7 +69,7 @@ class UserController
         exit;
     }
 
-    // Afficher le formulaire de connexion
+    // Aff form connexion
     public function loginForm()
     {
         $csrf_token = $_SESSION['csrf_token'];
@@ -136,7 +136,7 @@ class UserController
         require __DIR__ . '/../views/user/profile.php';
     }
 
-    // Mettre à jour le profil
+    // Mise q jour profil
     public function updateProfile()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -165,7 +165,7 @@ class UserController
             $errors[] = "L'adresse email n'est pas valide.";
         }
 
-        // Vérifier unicité email
+        // Vérifemail existe deja  
         $existingUser = $this->userModel->findByEmail($email);
         if ($existingUser && $existingUser['id'] != $_SESSION['user_id']) {
             $errors[] = "Cet email est déjà utilisé.";

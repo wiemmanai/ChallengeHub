@@ -11,9 +11,9 @@ class CommentController
         $this->commentModel = new Comment();
     }
 
-    // Ajouter un commentaire
+    // Ajout comment
     public function create()
-    {
+    {  //  use cnt ou non
         if (!isset($_SESSION['user_id'])) {
             header('Location: index.php?action=login');
             exit;

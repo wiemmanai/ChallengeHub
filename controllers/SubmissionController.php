@@ -29,7 +29,7 @@ class SubmissionController
         require __DIR__ . '/../views/submissions/create.php';
     }
 
-    // Traiter la soumission
+    // Traitsoumission
     public function create()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -62,6 +62,7 @@ class SubmissionController
                 $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
                 $filename = 'submission_' . time() . '_' . uniqid() . '.' . $ext;
                 $destination = __DIR__ . '/../public/images/uploads/' . $filename;
+               // temporary to uplods 
                 move_uploaded_file($_FILES['image']['tmp_name'], $destination);
                 $image = $filename;
             }
@@ -79,7 +80,7 @@ class SubmissionController
         exit;
     }
 
-    // Formulaire de modification
+    // Form  modif
     public function editForm()
     {
         if (!isset($_SESSION['user_id'])) {

@@ -11,7 +11,7 @@ class AdminController
     public function __construct()
     {
         $this->userModel = new User();
-        // Vérification de sécurité: seul un admin peut accéder
+        // Vérification de sécurité 
         if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             $_SESSION['error'] = "Accès refusé. Vous devez être administrateur.";
             header('Location: index.php?action=challenges');
@@ -19,7 +19,7 @@ class AdminController
         }
     }
 
-    // Afficher le tableau de bord (liste des utilisateurs)
+    // Aff  tableau de bord ili feha liste des utilisateur
     public function dashboard()
     {
         $users = $this->userModel->findAll();
@@ -27,7 +27,7 @@ class AdminController
         require __DIR__ . '/../views/admin/dashboard.php';
     }
 
-    // Supprimer un utilisateur (par l'administrateur)
+    // Supprimer un utilisateur 
     public function deleteUser()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -42,7 +42,7 @@ class AdminController
         $id = intval($_POST['user_id'] ?? 0);
 
         if ($id > 0) {
-            // Ne pas permettre à l'admin de se supprimer lui-même (facultatif mais recommandé)
+            // ne supprimer pas  lui-même 
             if ($id == $_SESSION['user_id']) {
                 $_SESSION['error'] = "Vous ne pouvez pas supprimer votre propre compte admin.";
             }
@@ -56,7 +56,7 @@ class AdminController
         exit;
     }
 
-    // --- Gestion des Challenges ---
+    // Challenges
     public function challenges()
     {
         $challengeModel = new Challenge();
@@ -88,7 +88,7 @@ class AdminController
         exit;
     }
 
-    // --- Gestion des Participations ---
+    // Participations
     public function submissions()
     {
         $submissionModel = new Submission();
@@ -120,7 +120,7 @@ class AdminController
         exit;
     }
 
-    // --- Gestion des Commentaires ---
+    //des Commentaires
     public function comments()
     {
         $commentModel = new Comment();

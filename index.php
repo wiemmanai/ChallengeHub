@@ -1,15 +1,12 @@
 <?php
-// Front Controller / Router - ChallengeHub
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
 
-// Générer un token CSRF si absent
+
 if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
-
-// Charger les contrôleurs
 require_once __DIR__ . '/controllers/UserController.php';
 require_once __DIR__ . '/controllers/ChallengeController.php';
 require_once __DIR__ . '/controllers/SubmissionController.php';
@@ -17,12 +14,11 @@ require_once __DIR__ . '/controllers/CommentController.php';
 require_once __DIR__ . '/controllers/VoteController.php';
 require_once __DIR__ . '/controllers/AdminController.php';
 
-// Récupérer l'action demandée
 $action = $_GET['action'] ?? 'challenges';
 
-// Routage
+
 switch ($action) {
-    // ---- Utilisateurs ----
+    
     case 'register':
         $ctrl = new UserController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -68,7 +64,7 @@ switch ($action) {
         $ctrl->deleteAccount();
         break;
 
-    // ---- Challenges ----
+    
     case 'challenges':
         $ctrl = new ChallengeController();
         $ctrl->index();
@@ -104,7 +100,6 @@ switch ($action) {
         $ctrl->delete();
         break;
 
-    // ---- Soumissions ----
     case 'create_submission':
         $ctrl = new SubmissionController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -130,19 +125,18 @@ switch ($action) {
         $ctrl->delete();
         break;
 
-    // ---- Commentaires ----
+
     case 'add_comment':
         $ctrl = new CommentController();
         $ctrl->create();
         break;
 
-    // ---- Votes ----
     case 'vote':
         $ctrl = new VoteController();
         $ctrl->toggle();
         break;
 
-    // ---- Classement ----
+  
     case 'leaderboard':
         require_once __DIR__ . '/models/Submission.php';
         $submissionModel = new Submission();
@@ -151,7 +145,7 @@ switch ($action) {
         require __DIR__ . '/views/leaderboard.php';
         break;
 
-    // ---- Admin ----
+
     case 'admin_dashboard':
         $ctrl = new AdminController();
         $ctrl->dashboard();
@@ -192,7 +186,7 @@ switch ($action) {
         $ctrl->deleteComment();
         break;
 
-    // ---- Par défaut ----
+   
     default:
         $ctrl = new ChallengeController();
         $ctrl->index();
